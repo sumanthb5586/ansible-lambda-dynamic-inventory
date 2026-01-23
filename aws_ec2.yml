@@ -1,0 +1,18 @@
+
+# AWS region(s) to scan
+regions:
+  - us-east-1
+
+# Only pick running instances
+filters:
+  instance-state-name: running
+  "tag:Name": target   # Filter ASG instances by tag
+
+# Automatically group instances by tags
+keyed_groups:
+  - key: tags.Name
+    prefix: tag
+  - key: tags.Role
+    prefix: role
+
+#
